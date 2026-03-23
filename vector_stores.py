@@ -27,3 +27,14 @@ if __name__ == '__main__':
     res = retriever.invoke("我的体重180斤，尺码推荐")
     print(res)
 
+# 取库（从向量库检索内容）
+# 对应文件：vector_stores.py
+
+# 处理逻辑
+
+# 创建 Chroma 对象（指向同一个 persist_directory）
+# 提供一个 get_retriever() 方法
+# 返回一个“检索器”
+# 设置检索参数，比如 k=similarity_threshold
+# 一句话
+# vector_stores.py 负责从向量库里“根据问题找到相关片段”。

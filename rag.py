@@ -91,3 +91,20 @@ if __name__ == '__main__':
     res = RagService().chain.invoke({"input": "针织毛衣如何保养？"}, session_config)
     print(res)
 
+# #RAG 生成回答
+# 对应文件：rag.py
+
+# 处理逻辑
+
+# 初始化 VectorStoreService（调用取库逻辑）
+# 定义 Prompt 模板：
+# 系统消息：告诉模型结合检索结果回答
+# 用户消息：放用户问题
+# 历史消息：来自 file_history_store
+# 组装 Chain：
+# retriever 根据问题取回文档
+# format_document 把检索结果拼成上下文
+# 把 context + history + input 塞给 Chat 模型
+# 用 RunnableWithMessageHistory 绑定历史记录
+# 一句话
+# rag.py 把“检索结果 + 用户问题 + 历史消息”组合起来，交给模型生成答案。

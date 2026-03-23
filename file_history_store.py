@@ -51,3 +51,13 @@ class FileChatMessageHistory(BaseChatMessageHistory):
     def clear(self) -> None:
         with open(self.file_path, "w", encoding="utf-8") as f:
             json.dump([], f)
+
+
+# 对话历史
+# 对应文件：file_history_store.py
+
+# 处理逻辑
+
+# 每个 session_id 对应一个 JSON 文件
+# 对话消息追加到文件
+# # 提供历史消息供 RAG 使用

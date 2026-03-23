@@ -101,3 +101,17 @@ if __name__ == '__main__':
     service = KnowledgeBaseService()
     r = service.upload_by_str("周杰轮222", "testfile")
     print(r)
+
+
+# #入库（把内容写进向量库）
+# 对应文件：knowledge_base.py
+
+# 处理逻辑
+
+# 初始化 Chroma 向量库（persist_directory 在本地磁盘）
+# 初始化文本切分器（RecursiveCharacterTextSplitter）
+# 上传文本时：
+# 计算 MD5 → 防止重复入库
+# 文本过长就切成多段
+# 每段生成向量并写入 Chroma
+# 把 MD5 记录写入 md5.text
